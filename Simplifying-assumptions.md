@@ -7,3 +7,5 @@ Honeycomb does a number of things with its tracing library that I can't be troub
 3. Distributed tracing is critical when a single operation from a user's perspective can involve operations across multiple services. Implementing distributed tracing requires being able to propagate trace information from one service to another. That's a lot of complexity I don't understand well, so I decided that limiting tracing to a single application is good enough.
 
 4. A lot can happen when a tracing library is being used in a live production system, especially when the tracing is performed asynchronously. So Honeycomb has done things like put in checks for existing trace identifiers when _starting_ a trace. Perhaps this is a very important thing to do, but this feels like complexity I don't need right now.
+
+5. Honeycomb uses a global Tracer embedded in a global Beeline object. The Beeline object has a bunch of properties particular to stuff Honeycomb does, but one of its properties is a logger, which is useful. I'm pulling it out and making it global, so logging can be done globally without having to use a container class.
